@@ -1,0 +1,127 @@
+{
+    "id": "34e9665a-7ba2-4e0d-a587-fe10a3d44246",
+    "task_name": "swe-bench/swebench-verified__sympy__sympy-15349",
+    "trial_name": "sympy__sympy-15349__tqN2Vzj",
+    "trial_uri": "file:///Users/lucasmoore/Coding/agent_evals/jobs/2026-11-23__11-12-32/sympy__sympy-15349__tqN2Vzj",
+    "task_id": {
+        "path": "datasets/swebench-verified-100/sympy__sympy-15349"
+    },
+    "source": "swebench-verified-100",
+    "task_checksum": "fa0ecf3b76cc8f04b6179ff6590a53ccd37ec76dbf4d70cdbf1fb292a8f5a790",
+    "config": {
+        "task": {
+            "path": "datasets/swebench-verified-100/sympy__sympy-15349",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swebench-verified-100"
+        },
+        "trial_name": "sympy__sympy-15349__tqN2Vzj",
+        "trials_dir": "jobs/2026-11-23__11-12-32",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "eval_adapters.local:LocalCliAgent",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "agent": "lucasdmo_makenomistakes",
+                "package_path": "/Users/lucasmoore/Coding/590_agents",
+                "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "8ca79811-c3f2-4901-8a18-7f0c5bd2763c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "local-cli-agent",
+        "version": "unknown",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "agent": "lucasdmo_makenomistakes"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "NonZeroAgentExitCodeError",
+        "exception_message": "Command failed (exit 1): /installed-agent/agents590/venv/bin/python -m agents590 lucasdmo_makenomistakes -i 'Incorrect result with Quaterniont.to_rotation_matrix()\nhttps://github.com/sympy/sympy/blob/ab14b02dba5a7e3e4fb1e807fc8a954f1047a1a1/sympy/algebras/quaternion.py#L489\n\nThere appears to be an error in the `Quaternion.to_rotation_matrix()` output.  The simplest example I created to illustrate the problem is as follows:\n\n```\n>>import sympy\n>>print('\"'\"'Sympy version: '\"'\"', sympy.__version__)\nSympy version: 1.2\n\n>> from sympy import *\n>> x = symbols('\"'\"'x'\"'\"')\n>> q = Quaternion(cos(x/2), sin(x/2), 0, 0)\n>> trigsimp(q.to_rotation_matrix())\nMatrix([\n[1,      0,      0],\n[0, cos(x), sin(x)],\n[0, sin(x), cos(x)]])\n```\nOne of the `sin(x)` functions should be negative.  What was the reference of the original equations?\n'\nstdout: Traceback (most recent call last):\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/httpx/_transports/default.py\", line 101, in map_httpcore_exceptions\n    yield\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages ... [6171 chars truncated] ... onses.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/resources/responses/responses.py\", line 2869, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/_base_client.py\", line 1992, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/_base_client.py\", line 1744, in request\n    raise APIConnectionError(request=request) from err\nopenai.APIConnectionError: Connection error.\n\nstderr: None",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/lucasmoore/Coding/agent_evals/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 76, in _run_agent\n    await self._run_agent_phase(\n  File \"/Users/lucasmoore/Coding/agent_evals/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 651, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.10/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/lucasmoore/Coding/agent_evals/src/eval_adapters/local.py\", line 109, in run\n    result = await self.exec_as_agent(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/lucasmoore/Coding/agent_evals/.venv/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 1032, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n  File \"/Users/lucasmoore/Coding/agent_evals/.venv/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 999, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): /installed-agent/agents590/venv/bin/python -m agents590 lucasdmo_makenomistakes -i 'Incorrect result with Quaterniont.to_rotation_matrix()\nhttps://github.com/sympy/sympy/blob/ab14b02dba5a7e3e4fb1e807fc8a954f1047a1a1/sympy/algebras/quaternion.py#L489\n\nThere appears to be an error in the `Quaternion.to_rotation_matrix()` output.  The simplest example I created to illustrate the problem is as follows:\n\n```\n>>import sympy\n>>print('\"'\"'Sympy version: '\"'\"', sympy.__version__)\nSympy version: 1.2\n\n>> from sympy import *\n>> x = symbols('\"'\"'x'\"'\"')\n>> q = Quaternion(cos(x/2), sin(x/2), 0, 0)\n>> trigsimp(q.to_rotation_matrix())\nMatrix([\n[1,      0,      0],\n[0, cos(x), sin(x)],\n[0, sin(x), cos(x)]])\n```\nOne of the `sin(x)` functions should be negative.  What was the reference of the original equations?\n'\nstdout: Traceback (most recent call last):\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/httpx/_transports/default.py\", line 101, in map_httpcore_exceptions\n    yield\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages ... [6171 chars truncated] ... onses.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/resources/responses/responses.py\", line 2869, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/_base_client.py\", line 1992, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/_base_client.py\", line 1744, in request\n    raise APIConnectionError(request=request) from err\nopenai.APIConnectionError: Connection error.\n\nstderr: None\n",
+        "occurred_at": "2026-11-30T20:00:47.085484Z"
+    },
+    "started_at": "2026-11-30T19:58:47.166844Z",
+    "finished_at": "2026-11-30T20:01:18.549063Z",
+    "environment_setup": {
+        "started_at": "2026-11-30T19:58:47.286283Z",
+        "finished_at": "2026-11-30T20:00:09.810642Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-30T20:00:09.810998Z",
+        "finished_at": "2026-11-30T20:00:22.325450Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-30T20:00:22.326098Z",
+        "finished_at": "2026-11-30T20:00:47.079508Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-30T20:00:48.541258Z",
+        "finished_at": "2026-11-30T20:00:59.332790Z"
+    },
+    "step_results": null
+}

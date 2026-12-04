@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A study of self-verification and independent review in coding agents on 100 SWE-bench Verified tasks.">
+<title>Coding agent verification study</title>
+<style>
+:root{color-scheme:light;--ink:#182a33;--muted:#52666d;--paper:#f8f8f4;--line:#d8e0dc;--teal:#126b63;--dark:#102d32;--gold:#e8bf70}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:#09665f;text-underline-offset:3px}a:hover{color:#123c38}.hero{background:var(--dark);color:#eef6f0;padding:5rem max(6vw,calc((100vw - 1120px)/2)) 4rem}.eyebrow{color:#afd7cb;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.hero h1{font:600 clamp(2.8rem,6vw,5.6rem)/1.04 Georgia,serif;letter-spacing:-.035em;max-width:850px;margin:1rem 0 1.5rem}.hero p{font-size:1.2rem;max-width:720px;color:#d0e1da}.hero .meta{font-size:.85rem;color:#a9c4ba;margin-top:2rem}.layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:4rem;padding:3.5rem 24px 6rem}.toc{align-self:start;position:sticky;top:2rem;font-size:.85rem}.toc strong{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:var(--muted);margin-bottom:.8rem}.toc a{display:block;padding:.3rem 0;text-decoration:none}.content{min-width:0}section{margin-bottom:4.5rem;scroll-margin-top:2rem}h2{font:600 clamp(2rem,4vw,2.8rem)/1.15 Georgia,serif;letter-spacing:-.025em;margin:0 0 1.2rem}h3{font-size:1.1rem;margin:2rem 0 .4rem}p{margin:.7rem 0 1.2rem}.lead{font-size:1.23rem;line-height:1.6}.callout{border-left:4px solid var(--teal);background:#eaf2ed;padding:1rem 1.4rem;margin:1.8rem 0}.callout p:last-child{margin-bottom:0}.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:750}.methods{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:1.5rem 0}.method{background:#fff;padding:1.25rem}.method b{display:block;color:var(--teal)}.method p{font-size:.94rem;margin:.35rem 0 0}.chart{background:white;border:1px solid var(--line);padding:1.5rem;margin:1.5rem 0}.bar-row{display:grid;grid-template-columns:145px 1fr 55px;gap:1rem;align-items:center;margin:.8rem 0;font-size:.9rem}.track{height:18px;background:#e9eeea}.bar{height:100%;background:#75aaa0}.bar.best{background:var(--teal)}.bar-row strong{text-align:right}.note{font-size:.85rem;color:var(--muted)}.table-wrap{overflow-x:auto;margin:1.5rem 0}table{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap;text-align:right}th,td{padding:.7rem .8rem;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}tbody tr:last-child td{border-bottom:0}ul{padding-left:1.3rem}li{margin:.65rem 0}footer{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.85rem;color:var(--muted)}@media(max-width:720px){.hero{padding:3.5rem 24px}.layout{display:block;padding-top:2rem}.toc{position:static;margin-bottom:3rem}.toc a{display:inline-block;margin-right:1rem}.methods{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 45px;gap:.5rem;font-size:.8rem}}
+.allocation-row{display:grid;grid-template-columns:145px minmax(0,1fr) 55px;gap:1rem;align-items:center;margin:.8rem 0;font-size:.9rem}.stack{display:flex;height:22px}.stack span{height:100%}.implementer{background:#75aaa0}.reviewer{background:#326e73}.fixer{background:#d1a455}.legend{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.85rem;margin-bottom:1.2rem}.legend span:before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem}.legend .implementer-key:before{background:#75aaa0}.legend .reviewer-key:before{background:#326e73}.legend .fixer-key:before{background:#d1a455}.allocation-row strong{text-align:right}@media(max-width:720px){.allocation-row{grid-template-columns:110px minmax(0,1fr) 45px;gap:.5rem;font-size:.8rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">COMP 590 · Research writeup</div>
+  <h1>Coding agent verification study</h1>
+  <p>Effects of verification prompts and independent review on repository repair tasks.</p>
+  <div class="meta">100 selected tasks &nbsp; / &nbsp; 4 configurations &nbsp; / &nbsp; gpt-5.6-luna</div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#overview">Overview</a><a href="#method">Methodology</a><a href="#results">Results</a><a href="#tokens">Token allocation</a><a href="#interpretation">Takeaways</a><a href="#limitations">Limitations</a><a href="#sources">Sources</a></nav>
+<main class="content">
+<section id="overview">
+<div class="kicker">The question</div><h2>Summary</h2>
+<p class="lead">This experiment compared four coding agent workflows on 100 repository repair tasks.</p>
+<p>The combined verification prompt and reviewer passed <strong>79 of 100 tasks</strong>. The verification prompt alone passed 74, reviewer-only passed 67, and the baseline composite passed 38. Prompt-only used fewer recorded tokens and less median agent time than either reviewer workflow.</p>
+</section>
+<section id="method">
+<div class="kicker">Study design</div><h2>Methodology</h2>
+<p>The study selected 100 tasks from the SWE-bench Verified test split using seed 590. Selection was stratified by repository: each of 12 repositories contributed at least one task, with the remaining allocation proportional to repository size. This is a project-selected subset, not an official SWE-bench split. The largest groups were Django (42 tasks), SymPy (14), and Sphinx (9).</p>
+<div class="methods">
+<div class="method"><b>01 · Baseline</b><p>The implementer received the original task in its system instructions and had no added verification instruction or independent review.</p></div>
+<div class="method"><b>02 · Reviewer</b><p>A separate reviewer inspected the work and could send feedback to the implementer for at most one fix pass.</p></div>
+<div class="method"><b>03 · Verification prompt</b><p>The implementer was instructed to inspect the diff, run targeted checks when feasible, address failures, and report checks it could not run.</p></div>
+<div class="method"><b>04 · Combined</b><p>The verification prompt was followed by an independent review with a structured verdict and at most one fix pass.</p></div>
+</div>
+<p>The implementer could use shell tools to inspect and edit files and run checks. Reviewers could inspect the same working directory and run checks; the instruction not to modify files was a prompt, not a tool-enforced restriction. The agent reviewer is distinct from Harbor’s benchmark evaluator, which graded the final work for every configuration. A pass means the recorded benchmark reward was 1.</p>
+</section>
+<section id="results">
+<div class="kicker">Observed outcomes</div><h2>Results</h2>
+<p>All configurations were evaluated on the same 100 task IDs. The chart shows recorded passes.</p>
+<div class="chart" role="img" aria-label="Passes out of 100: baseline composite 38, reviewer 67, verification prompt 74, combined 79.">
+<div class="bar-row"><span>Baseline composite</span><div class="track"><div class="bar" style="width:38%"></div></div><strong>38</strong></div>
+<div class="bar-row"><span>Reviewer</span><div class="track"><div class="bar" style="width:67%"></div></div><strong>67</strong></div>
+<div class="bar-row"><span>Verify prompt</span><div class="track"><div class="bar" style="width:74%"></div></div><strong>74</strong></div>
+<div class="bar-row"><span>Combined</span><div class="track"><div class="bar best" style="width:79%"></div></div><strong>79</strong></div>
+</div>
+<p>Against prompt-only, combined gained six tasks and lost one, a net increase of five percentage points. It used approximately 39% more input tokens, 56% more output tokens, and 28% more median agent time. Prompt-only exceeded reviewer-only by seven passes with fewer recorded tokens and a shorter median time.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Configuration</th><th scope="col">Passes</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Median time</th></tr></thead><tbody>
+<tr><td>Baseline composite</td><td>38 / 100</td><td>4.99M</td><td>196.1K</td><td>28.3 s</td></tr><tr><td>Reviewer</td><td>67 / 100</td><td>23.74M</td><td>427.1K</td><td>58.3 s</td></tr><tr><td>Verification prompt</td><td>74 / 100</td><td>13.52M</td><td>275.2K</td><td>41.4 s</td></tr><tr><td>Combined</td><td>79 / 100</td><td>18.78M</td><td>430.4K</td><td>53.0 s</td></tr>
+</tbody></table></div>
+<p class="note">Resource figures are selected-trial totals; the baseline includes replacements. Cached tokens are included in input. Agent time excludes setup and benchmark grading. Aggregate job costs were not recorded. See the <a href="agent_evals/results_summary.md">results and methodology</a> for provenance and aggregate counters.</p>
+<h3>Examples</h3>
+<p>On <code>scikit-learn-10844</code>, the baseline explained an integer-overflow fix but made no repository edit, receiving a failing reward. In the reviewer run, the reviewer identified the absence of submitted work; the fix pass edited the code and added a regression test, and the benchmark passed. Local tests were blocked by missing dependencies in that example.</p>
+<p>On <code>django-11206</code>, the combined reviewer identified an edge case in the initial patch when the requested number of decimal places was zero. The implementer repaired the condition and added a test; the recorded benchmark reward was 1. These examples show plausible mechanisms, but do not establish that the same mechanism explains the overall difference.</p>
+</section>
+<section id="tokens">
+<div class="kicker">Resource use</div><h2>Input token allocation</h2>
+<p>Reviewer-only used 23.74 million input tokens; 18.02 million were attributed to review and the fix pass. Combined used 18.78 million in total, including 4.41 million for review and the fix pass.</p>
+<div class="chart" role="img" aria-label="Input tokens in millions. Baseline: implementer 4.99. Reviewer: implementer 5.72, reviewer 9.55, fix pass 8.47. Verification prompt: implementer 13.52. Combined: implementer 14.37, reviewer 3.39, fix pass 1.02.">
+<div class="legend" aria-hidden="true"><span class="implementer-key">Implementer</span><span class="reviewer-key">Reviewer</span><span class="fixer-key">Fix pass</span></div>
+<div class="allocation-row"><span>Baseline composite</span><div class="stack"><span class="implementer" style="width:21.02%"></span></div><strong>4.99M</strong></div>
+<div class="allocation-row"><span>Reviewer</span><div class="stack"><span class="implementer" style="width:24.09%"></span><span class="reviewer" style="width:40.23%"></span><span class="fixer" style="width:35.68%"></span></div><strong>23.74M</strong></div>
+<div class="allocation-row"><span>Verify prompt</span><div class="stack"><span class="implementer" style="width:56.95%"></span></div><strong>13.52M</strong></div>
+<div class="allocation-row"><span>Combined</span><div class="stack"><span class="implementer" style="width:60.53%"></span><span class="reviewer" style="width:14.28%"></span><span class="fixer" style="width:4.30%"></span></div><strong>18.78M</strong></div>
+</div>
+<p class="note">Bars share a zero-based scale up to 23.74 million input tokens. Cached input is included. Stage allocation sums recorded per-response input metrics between review and fix handoffs; values are rounded. Baseline includes replacement trials. Retries and incomplete usage records limit comparisons.</p>
+<p>Reviewer-only entered a fix pass on 99 tasks; combined recorded 13 fix verdicts among 99 tasks that reached review.</p>
+</section>
+<section id="interpretation">
+<div class="kicker">What to take away</div><h2>Takeaways</h2>
+<ul>
+<li><strong>Make completion explicit.</strong> Twenty-three selected baseline tasks ended without a tool call; all failed. All 100 prompt-only trajectories used tools. Explicit verification may help turn an explanation into repository work.</li>
+<li><strong>Consider the accuracy–resource tradeoff.</strong> Combined had the highest observed pass count; prompt-only was the more resource-efficient choice among the verification workflows in these runs. Which is preferable depends on the value of an additional pass and the cost of time and tokens.</li>
+<li><strong>Design reviewer handoffs carefully.</strong> Reviewer-only entered a fix pass on 99 of 100 tasks. One documented positive review did not exactly equal <code>PASS</code> and therefore triggered more work.</li>
+</ul>
+</section>
+<section id="limitations">
+<div class="kicker">Boundaries of the evidence</div><h2>Limitations</h2>
+<ul>
+<li><strong>One run per configuration.</strong> The results are observed outcomes rather than repeated estimates, so they do not measure run-to-run variability or establish statistical significance. The baseline composite includes 15 replacement trials from a different agent configuration.</li>
+<li><strong>Selected benchmark subset.</strong> The 100 tasks are a project-selected subset of SWE-bench Verified, not an official split. Results may not generalize to the full benchmark or other tasks.</li>
+<li><strong>Benchmark success is bounded.</strong> A reward of 1 reflects Harbor’s task evaluation, not proof of general correctness. The repository retains results and source snapshots, but not full logs or trajectories, limiting independent inspection of behavioral examples and stage-level measurements.</li>
+</ul>
+</section>
+<section id="sources"><div class="kicker">Further reading</div><h2>Sources and reproducibility</h2>
+<p>The <a href="agent_evals/results_summary.md">results and methodology</a> record task-level outcomes, exception replacements, and links to saved job records. The <a href="coding-agent-verification.html">study presentation</a> includes additional resource analysis. The <a href="agent_evals/benchmarks/swebench-verified-100.json">selection manifest</a> lists the sampled tasks; the <a href="agent_evals/docs/swebench-verified-100.md">benchmark description</a> explains the selection procedure. Agent and evaluation setup are documented in the <a href="README.md">repository README</a>.</p></section>
+<footer>COMP 590 · Coding agent verification study · Results reflect the retained records prepared December 3, 2026.</footer>
+</main></div>
+</body></html>

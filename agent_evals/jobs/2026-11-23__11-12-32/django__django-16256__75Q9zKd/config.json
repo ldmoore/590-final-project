@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/django__django-16256",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "django__django-16256__75Q9zKd",
+    "trials_dir": "jobs/2026-11-23__11-12-32",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_makenomistakes",
+            "package_path": "/Users/lucasmoore/Coding/590_agents",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "8ca79811-c3f2-4901-8a18-7f0c5bd2763c"
+}

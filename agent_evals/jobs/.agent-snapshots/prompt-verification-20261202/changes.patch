@@ -1,0 +1,225 @@
+diff --git a/README.md b/README.md
+index 0a3564f..bdeffe8 100644
+--- a/README.md
++++ b/README.md
+@@ -23,10 +23,9 @@ The `krisj_echo` agent returns the instruction without tools or API requests. Th
+ raises `NotImplementedError` until implemented. Its settings already support
+ per-run model overrides through `RunContext.model`.
+ 
+-`lucasdmo_makenomistakes` runs a separate verifier after the initial agent pass.
+-The verifier can inspect the working directory, including Git changes and untracked
+-files, using the shell tool. It either accepts the result or supplies feedback for
+-one additional fix pass. The verifier uses the same model as the original agent.
++`lucasdmo_makenomistakes` instructs the agent to inspect its changes, run targeted
++checks when feasible, address failures, and report checks it could not run before
++finishing. Verification happens within the agent's normal model and tool loop.
+ 
+ For use outside this checkout:
+ 
+diff --git a/src/agents590/lucasdmo_makenomistakes/__init__.py b/src/agents590/lucasdmo_makenomistakes/__init__.py
+index 9105f2e..c8d0bb4 100644
+--- a/src/agents590/lucasdmo_makenomistakes/__init__.py
++++ b/src/agents590/lucasdmo_makenomistakes/__init__.py
+@@ -153,8 +153,6 @@ class MyAgent:
+     settings: UNCOpenAISettings
+     orig_prompt: str
+     recorder: ATIFRecorder
+-    reviewing: bool = False
+-    conversation: list[ResponseInputItemParam]
+ 
+     def provider_settings(self, context: RunContext) -> UNCOpenAISettings:
+         """Prefer the per-run model to the environment's configured deployment."""
+@@ -185,38 +183,13 @@ class MyAgent:
+         self.settings = self.provider_settings(context)
+         self.client = self.settings.create_async_client()
+         self.orig_prompt = instruction
+-        self.reviewing = False
+         self.recorder = ATIFRecorder.from_environment(
+             agent=type(self).__name__, model=self.settings.model
+         )
+         self.recorder.add("user", instruction)
+         response = await self.call_model(instruction)
+         initial_input: list[ResponseInputItemParam] = [{"role": "user", "content": instruction}]
+-        answer = await self.handle_response(initial_input, response.output, context.cwd)
+-        agent_conversation = self.conversation
+-
+-        review_prompt = (
+-            f"Task:\n{instruction}\n\nAgent's final response:\n{answer}\n\n"
+-            "Review the work in the working directory. Inspect relevant files and changes "
+-            "(including git diff and untracked files when available), and run checks if useful. "
+-            "Do not modify files. If the task is complete, reply with exactly PASS. "
+-            "Otherwise, reply with a concise prompt telling the original agent what to fix."
+-        )
+-        self.reviewing = True
+-        self.recorder.add("user", review_prompt)
+-        response = await self.call_model(review_prompt)
+-        verdict = (await self.handle_response([], response.output, context.cwd)).strip()
+-        if verdict == "PASS":
+-            return answer
+-        if not verdict:
+-            raise RuntimeError("The verifier returned an empty verdict.")
+-
+-        self.reviewing = False
+-        fix_prompt = f"Verifier feedback. Make one fix pass addressing it:\n{verdict}"
+-        self.recorder.add("user", fix_prompt)
+-        agent_conversation.append({"role": "user", "content": fix_prompt})
+-        response = await self.call_model(agent_conversation)
+-        return await self.handle_response(agent_conversation, response.output, context.cwd)
++        return await self.handle_response(initial_input, response.output, context.cwd)
+ 
+     async def handle_response(
+         self,
+@@ -234,13 +207,6 @@ class MyAgent:
+             if item.type == "function_call":
+                 next_items.append(await self.handle_function_call(item, cwd))
+             elif item.type == "message" and item.status == "completed":
+-                self.conversation = [
+-                    *old_input,
+-                    *[
+-                        cast(ResponseInputItemParam, output_item.model_dump(exclude_none=True))
+-                        for output_item in output
+-                    ],
+-                ]
+                 return response_text(item)
+             elif item.type not in {"message", "reasoning"}:
+                 raise RuntimeError(f"Unhandled response item type: {item.type}")
+@@ -276,9 +242,10 @@ class MyAgent:
+         response = await self.client.responses.create(
+             model=self.settings.model,
+             instructions=(
+-                "You are an independent verifier. Inspect the work without changing it."
+-                if self.reviewing
+-                else "ORIGINAL USER PROMPT: " + self.orig_prompt
++                "ORIGINAL USER PROMPT: " + self.orig_prompt + "\n\n"
++                "Before finishing, verify that you implemented the requested change in the "
++                "repository. Inspect the relevant diff and run appropriate targeted checks "
++                "when feasible. Address failures you find and report any checks you could not run."
+             ),
+             tools=self.tools,
+             input=prompt,
+diff --git a/tests/test_makenomistakes.py b/tests/test_makenomistakes.py
+index 35b01ed..8057e46 100644
+--- a/tests/test_makenomistakes.py
++++ b/tests/test_makenomistakes.py
+@@ -1,8 +1,10 @@
+-"""Exercise the verifier and its optional fix pass without model requests."""
++"""Exercise prompt-based verification without model requests."""
+ 
+ import asyncio
+ from pathlib import Path
+-from typing import Any
++from types import SimpleNamespace
++from typing import Any, cast
++from unittest.mock import AsyncMock
+ 
+ import pytest
+ from openai.types.responses import Response, ResponseInputItemParam
+@@ -10,6 +12,12 @@ from openai.types.responses import Response, ResponseInputItemParam
+ from agents590.contracts import RunContext
+ from agents590.lucasdmo_makenomistakes import MyAgent
+ 
++VERIFICATION_INSTRUCTION = (
++    "Before finishing, verify that you implemented the requested change in the repository. "
++    "Inspect the relevant diff and run appropriate targeted checks when feasible. "
++    "Address failures you find and report any checks you could not run."
++)
++
+ 
+ def message(text: str) -> Response:
+     return Response.model_validate(
+@@ -34,76 +42,34 @@ def message(text: str) -> Response:
+     )
+ 
+ 
+-@pytest.mark.parametrize("verdict", ["PASS", "Fix the missing validation."])
+-def test_verifier_can_request_one_fix_pass(
+-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verdict: str
++def test_run_returns_initial_result_without_separate_review(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+ ) -> None:
+     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+     monkeypatch.setenv("OPENAI_MODEL", "test-model")
+     monkeypatch.delenv("AGENTS590_ATIF_PATH", raising=False)
+-    calls: list[tuple[bool, str | list[ResponseInputItemParam]]] = []
++    calls: list[str | list[ResponseInputItemParam]] = []
+ 
+     async def fake_call(self: MyAgent, prompt: str | list[ResponseInputItemParam]) -> Response:
+-        calls.append((self.reviewing, prompt))
+-        if len(calls) == 1:
+-            return message("Initial result")
+-        if self.reviewing:
+-            return message(verdict)
+-        return message("Fixed result")
++        calls.append(prompt)
++        return message("Done")
+ 
+     monkeypatch.setattr(MyAgent, "call_model", fake_call)
+-    result = asyncio.run(MyAgent().run("Implement the task", RunContext(cwd=tmp_path)))
++    assert asyncio.run(MyAgent().run("Implement the task", RunContext(cwd=tmp_path))) == "Done"
++    assert calls == ["Implement the task"]
+ 
+-    assert calls[0] == (False, "Implement the task")
+-    assert calls[1][0] is True
+-    assert isinstance(calls[1][1], str)
+-    assert "Implement the task" in calls[1][1]
+-    assert "Initial result" in calls[1][1]
+-    if verdict == "PASS":
+-        assert result == "Initial result"
+-        assert len(calls) == 2
+-    else:
+-        assert result == "Fixed result"
+-        assert len(calls) == 3
+-        assert calls[2][0] is False
+-        conversation: Any = calls[2][1]
+-        assert conversation[0]["content"] == "Implement the task"
+-        assert conversation[1]["content"][0]["text"] == "Initial result"
+-        assert verdict in conversation[2]["content"]
+ 
++def test_model_receives_verification_instruction(monkeypatch: pytest.MonkeyPatch) -> None:
++    agent = MyAgent()
++    agent.orig_prompt = "Implement the task"
++    agent.settings = cast(Any, SimpleNamespace(model="test-model"))
++    create = AsyncMock(return_value=message("Done"))
++    agent.client = cast(Any, SimpleNamespace(responses=SimpleNamespace(create=create)))
++    monkeypatch.setattr("agents590.lucasdmo_makenomistakes.record_agent_step", lambda *_: None)
++    agent.recorder = cast(Any, None)
+ 
+-def test_verifier_can_inspect_workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+-    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+-    monkeypatch.setenv("OPENAI_MODEL", "test-model")
+-    monkeypatch.delenv("AGENTS590_ATIF_PATH", raising=False)
+-    (tmp_path / "result.txt").write_text("created work")
+-    calls: list[str | list[ResponseInputItemParam]] = []
+-
+-    async def fake_call(self: MyAgent, prompt: str | list[ResponseInputItemParam]) -> Response:
+-        calls.append(prompt)
+-        if len(calls) == 1:
+-            return message("Done")
+-        if len(calls) == 2:
+-            response = message("unused")
+-            response.output = [
+-                Response.model_validate(
+-                    {
+-                        **response.model_dump(),
+-                        "output": [
+-                            {
+-                                "type": "function_call",
+-                                "call_id": "call-1",
+-                                "name": "run_shell_command",
+-                                "arguments": '{"cmd": "cat result.txt"}',
+-                            }
+-                        ],
+-                    }
+-                ).output[0]
+-            ]
+-            return response
+-        return message("PASS")
++    asyncio.run(agent.call_model("Implement the task"))
+ 
+-    monkeypatch.setattr(MyAgent, "call_model", fake_call)
+-    assert asyncio.run(MyAgent().run("Make a file", RunContext(cwd=tmp_path))) == "Done"
+-    assert len(calls) == 3
+-    assert "created work" in str(calls[2])
++    assert create.call_args.kwargs["instructions"] == (
++        "ORIGINAL USER PROMPT: Implement the task\n\n" + VERIFICATION_INSTRUCTION
++    )

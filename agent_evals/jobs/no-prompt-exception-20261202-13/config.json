@@ -1,0 +1,22 @@
+{
+    "job_name": "no-prompt-exception-20261202-13",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "eval_adapters.local:LocalCliAgent",
+            "kwargs": {
+                "agent": "lucasdmo_no_prompt",
+                "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/no-prompt-exceptions-20261202-183604-534828",
+                "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "datasets/swebench-verified-100",
+            "task_names": [
+                "sympy__sympy-17655"
+            ]
+        }
+    ]
+}

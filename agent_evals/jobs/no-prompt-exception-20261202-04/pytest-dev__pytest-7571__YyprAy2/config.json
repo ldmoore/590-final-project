@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/pytest-dev__pytest-7571",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "pytest-dev__pytest-7571__YyprAy2",
+    "trials_dir": "jobs/no-prompt-exception-20261202-04",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_no_prompt",
+            "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/no-prompt-exceptions-20261202-183604-534828",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "6888f1aa-635b-4531-b53e-8073b89cfdc8"
+}

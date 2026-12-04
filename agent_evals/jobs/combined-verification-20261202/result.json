@@ -1,0 +1,40 @@
+{
+    "id": "83e378f6-45de-46f1-9f57-26995139b19a",
+    "started_at": "2026-12-02T19:16:02.435465",
+    "updated_at": "2026-12-03T00:21:20.666946Z",
+    "finished_at": null,
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 4,
+        "n_errored_trials": 4,
+        "n_running_trials": 0,
+        "n_pending_trials": 96,
+        "n_cancelled_trials": 4,
+        "n_retries": 0,
+        "evals": {
+            "local-cli-agent__swebench-verified-100": {
+                "n_trials": 0,
+                "n_errors": 4,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "NonZeroAgentExitCodeError": [
+                        "astropy__astropy-13033__oDgSufa",
+                        "astropy__astropy-12907__Ud96XXk",
+                        "astropy__astropy-14995__SwKJFuz",
+                        "astropy__astropy-14508__LSxVi7c"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 1029368,
+        "n_cache_tokens": 894178,
+        "n_output_tokens": 18324,
+        "cost_usd": null
+    }
+}

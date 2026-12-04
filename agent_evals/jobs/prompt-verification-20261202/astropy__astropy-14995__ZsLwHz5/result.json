@@ -1,0 +1,129 @@
+{
+    "id": "5c370019-ade8-43cc-bbad-67d9fb31af18",
+    "task_name": "swe-bench/swebench-verified__astropy__astropy-14995",
+    "trial_name": "astropy__astropy-14995__ZsLwHz5",
+    "trial_uri": "file:///Users/lucasmoore/Coding/agent_evals/jobs/prompt-verification-20261202/astropy__astropy-14995__ZsLwHz5",
+    "task_id": {
+        "path": "datasets/swebench-verified-100/astropy__astropy-14995"
+    },
+    "source": "swebench-verified-100",
+    "task_checksum": "f18005952895f9e972f508048357874c665f57d98fe37d2ffc425eb8ce7afa14",
+    "config": {
+        "task": {
+            "path": "datasets/swebench-verified-100/astropy__astropy-14995",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swebench-verified-100"
+        },
+        "trial_name": "astropy__astropy-14995__ZsLwHz5",
+        "trials_dir": "jobs/prompt-verification-20261202",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "eval_adapters.local:LocalCliAgent",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "agent": "lucasdmo_makenomistakes",
+                "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/prompt-verification-20261202",
+                "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "443837de-f27a-41e8-89b0-4a73c1d51535",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "local-cli-agent",
+        "version": "unknown",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 84895,
+        "n_cache_tokens": 68657,
+        "n_output_tokens": 2440,
+        "cost_usd": null,
+        "model_usage": {
+            "gpt-5.6-luna": {
+                "n_input_tokens": 84895,
+                "n_cache_tokens": 68657,
+                "n_output_tokens": 2440,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "agent": "lucasdmo_makenomistakes"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-02T15:18:14.226812Z",
+    "finished_at": "2026-12-02T15:22:07.980073Z",
+    "environment_setup": {
+        "started_at": "2026-12-02T15:18:14.557054Z",
+        "finished_at": "2026-12-02T15:19:32.616637Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-02T15:19:32.616688Z",
+        "finished_at": "2026-12-02T15:19:50.437949Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-02T15:19:50.438109Z",
+        "finished_at": "2026-12-02T15:20:19.512175Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-02T15:20:20.097864Z",
+        "finished_at": "2026-12-02T15:21:55.569481Z"
+    },
+    "step_results": null
+}

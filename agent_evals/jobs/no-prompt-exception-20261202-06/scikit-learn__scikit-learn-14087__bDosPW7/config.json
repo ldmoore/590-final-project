@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/scikit-learn__scikit-learn-14087",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "scikit-learn__scikit-learn-14087__bDosPW7",
+    "trials_dir": "jobs/no-prompt-exception-20261202-06",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_no_prompt",
+            "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/no-prompt-exceptions-20261202-183604-534828",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "93197d03-959f-45a4-ba98-8d18674179e6"
+}

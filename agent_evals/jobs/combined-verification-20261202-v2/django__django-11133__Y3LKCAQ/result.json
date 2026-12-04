@@ -1,0 +1,129 @@
+{
+    "id": "5d36d247-36b4-4ea6-86f7-35f6dfff5179",
+    "task_name": "swe-bench/swebench-verified__django__django-11133",
+    "trial_name": "django__django-11133__Y3LKCAQ",
+    "trial_uri": "file:///Users/lucasmoore/Coding/agent_evals/jobs/combined-verification-20261202-v2/django__django-11133__Y3LKCAQ",
+    "task_id": {
+        "path": "datasets/swebench-verified-100/django__django-11133"
+    },
+    "source": "swebench-verified-100",
+    "task_checksum": "a1fa8bba0c08159de21484e8d0a1c92098ac788f91f0e14766c3d2aeacd33904",
+    "config": {
+        "task": {
+            "path": "datasets/swebench-verified-100/django__django-11133",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swebench-verified-100"
+        },
+        "trial_name": "django__django-11133__Y3LKCAQ",
+        "trials_dir": "jobs/combined-verification-20261202-v2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "eval_adapters.local:LocalCliAgent",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "agent": "lucasdmo_combined",
+                "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/combined-verification-20261202-v2",
+                "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2ada808e-7fc9-42c0-9227-10dba191fde4",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "local-cli-agent",
+        "version": "unknown",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 85250,
+        "n_cache_tokens": 66889,
+        "n_output_tokens": 3128,
+        "cost_usd": null,
+        "model_usage": {
+            "gpt-5.6-luna": {
+                "n_input_tokens": 85250,
+                "n_cache_tokens": 66889,
+                "n_output_tokens": 3128,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "agent": "lucasdmo_combined"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-03T00:28:29.333994Z",
+    "finished_at": "2026-12-03T00:31:44.940871Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T00:28:29.335044Z",
+        "finished_at": "2026-12-03T00:28:32.244008Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T00:28:32.244067Z",
+        "finished_at": "2026-12-03T00:29:03.524185Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T00:29:03.525062Z",
+        "finished_at": "2026-12-03T00:30:05.479066Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T00:30:06.551610Z",
+        "finished_at": "2026-12-03T00:31:31.611497Z"
+    },
+    "step_results": null
+}

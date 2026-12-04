@@ -1,0 +1,129 @@
+{
+    "id": "c2ea1b97-1719-4733-bec7-04eae8f8d098",
+    "task_name": "swe-bench/swebench-verified__sphinx-doc__sphinx-8721",
+    "trial_name": "sphinx-doc__sphinx-8721__CG2UdD7",
+    "trial_uri": "file:///Users/lucasmoore/Coding/agent_evals/jobs/combined-verification-20261202-v2/sphinx-doc__sphinx-8721__CG2UdD7",
+    "task_id": {
+        "path": "datasets/swebench-verified-100/sphinx-doc__sphinx-8721"
+    },
+    "source": "swebench-verified-100",
+    "task_checksum": "f24f9c22ad914bcd326f4fcf68116858e85fc37e197b632d59a9a3a27176cff3",
+    "config": {
+        "task": {
+            "path": "datasets/swebench-verified-100/sphinx-doc__sphinx-8721",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swebench-verified-100"
+        },
+        "trial_name": "sphinx-doc__sphinx-8721__CG2UdD7",
+        "trials_dir": "jobs/combined-verification-20261202-v2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "eval_adapters.local:LocalCliAgent",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "agent": "lucasdmo_combined",
+                "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/combined-verification-20261202-v2",
+                "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2ada808e-7fc9-42c0-9227-10dba191fde4",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "local-cli-agent",
+        "version": "unknown",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 167185,
+        "n_cache_tokens": 138081,
+        "n_output_tokens": 5173,
+        "cost_usd": null,
+        "model_usage": {
+            "gpt-5.6-luna": {
+                "n_input_tokens": 167185,
+                "n_cache_tokens": 138081,
+                "n_output_tokens": 5173,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "agent": "lucasdmo_combined"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-03T01:31:51.270234Z",
+    "finished_at": "2026-12-03T01:33:44.492784Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T01:31:51.271360Z",
+        "finished_at": "2026-12-03T01:31:53.954214Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T01:31:53.954262Z",
+        "finished_at": "2026-12-03T01:32:02.959485Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T01:32:02.959641Z",
+        "finished_at": "2026-12-03T01:33:07.984462Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T01:33:08.899062Z",
+        "finished_at": "2026-12-03T01:33:32.686054Z"
+    },
+    "step_results": null
+}

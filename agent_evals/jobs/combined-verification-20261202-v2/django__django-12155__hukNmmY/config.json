@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/django__django-12155",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "django__django-12155__hukNmmY",
+    "trials_dir": "jobs/combined-verification-20261202-v2",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_combined",
+            "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/combined-verification-20261202-v2",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "2ada808e-7fc9-42c0-9227-10dba191fde4"
+}

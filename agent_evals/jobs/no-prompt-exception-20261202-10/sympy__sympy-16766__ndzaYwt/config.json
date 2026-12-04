@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/sympy__sympy-16766",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "sympy__sympy-16766__ndzaYwt",
+    "trials_dir": "jobs/no-prompt-exception-20261202-10",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_no_prompt",
+            "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/no-prompt-exceptions-20261202-183604-534828",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "6ee14cb8-441c-4542-98f3-65e9f0dbf589"
+}

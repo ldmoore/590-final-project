@@ -1,0 +1,151 @@
+{
+    "id": "8ca79811-c3f2-4901-8a18-7f0c5bd2763c",
+    "started_at": "2026-11-23T11:12:33.186255",
+    "updated_at": "2026-11-30T15:04:12.182758",
+    "finished_at": "2026-11-30T15:04:12.182758",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 15,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "local-cli-agent__swebench-verified-100": {
+                "n_trials": 89,
+                "n_errors": 15,
+                "metrics": [
+                    {
+                        "mean": 0.36
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "psf__requests-2317__cpdsFVL",
+                            "pylint-dev__pylint-4970__QeVw36H",
+                            "astropy__astropy-7336__DoAiJhH",
+                            "django__django-12406__CkgqyPD",
+                            "sympy__sympy-14711__rriDveH",
+                            "pytest-dev__pytest-7490__Gm8usDv",
+                            "sympy__sympy-13647__RndWy78",
+                            "django__django-11999__qWR6MsK",
+                            "sympy__sympy-13551__HQJzKia",
+                            "django__django-16256__75Q9zKd",
+                            "django__django-14170__KdvBwsB",
+                            "sympy__sympy-12096__KBbuVAf",
+                            "django__django-13297__P322ijY",
+                            "django__django-11138__pNmJcmL",
+                            "django__django-12708__QiRavN8",
+                            "astropy__astropy-13033__PgmmGLZ",
+                            "django__django-15127__LL37RVY",
+                            "sympy__sympy-15349__tqN2Vzj",
+                            "sphinx-doc__sphinx-11445__oz3AJ3M",
+                            "pytest-dev__pytest-7205__yhqfkgR",
+                            "django__django-16263__W7b8LpG",
+                            "astropy__astropy-12907__NvJcNsV",
+                            "scikit-learn__scikit-learn-10297__K2ZBsup",
+                            "pydata__xarray-6599__4hZMwqD",
+                            "sphinx-doc__sphinx-9602__9rHRvwV",
+                            "mwaskom__seaborn-3187__qnVtJMV",
+                            "django__django-15973__DJFN2QJ",
+                            "django__django-14351__gyw8QiC",
+                            "django__django-12663__XGZS78o",
+                            "django__django-11490__nACiKpj",
+                            "pylint-dev__pylint-7277__RQdf8Sz",
+                            "pydata__xarray-6992__sVvj8Cd",
+                            "django__django-11734__VgxJTJy",
+                            "matplotlib__matplotlib-25332__XaG3aQB",
+                            "sympy__sympy-13877__onm7XNa",
+                            "matplotlib__matplotlib-25311__KkGCqGt",
+                            "django__django-11133__QyNBiKw",
+                            "scikit-learn__scikit-learn-14087__dNHRoPo",
+                            "sympy__sympy-13372__tBTGsFo",
+                            "scikit-learn__scikit-learn-13328__XBAT5RT",
+                            "sphinx-doc__sphinx-9320__EVjTLy3",
+                            "sphinx-doc__sphinx-8721__PRS8v5W",
+                            "django__django-13810__pqUSwYJ",
+                            "sphinx-doc__sphinx-7889__LX6JHFi",
+                            "scikit-learn__scikit-learn-25931__YaLYafZ",
+                            "sympy__sympy-15017__NSMFE7g",
+                            "matplotlib__matplotlib-22871__rv2fA4d",
+                            "pylint-dev__pylint-7080__ANHDJnE",
+                            "django__django-15525__xkEHAaN",
+                            "matplotlib__matplotlib-23299__UYtnGQU",
+                            "sphinx-doc__sphinx-9591__wJxCeu3",
+                            "pytest-dev__pytest-6202__d4vn4oV",
+                            "scikit-learn__scikit-learn-10844__EtiWi9Z"
+                        ],
+                        "1.0": [
+                            "django__django-14373__j9wotHy",
+                            "django__django-16139__9rjjKCD",
+                            "django__django-11206__eoppYSd",
+                            "sphinx-doc__sphinx-8035__TTX4Pui",
+                            "django__django-12155__ymdRBwz",
+                            "astropy__astropy-14995__qzFFBXS",
+                            "django__django-14787__n7VZxUh",
+                            "pallets__flask-5014__apz6LS2",
+                            "django__django-14404__MZrR6Ad",
+                            "sphinx-doc__sphinx-8595__nFBUjoX",
+                            "django__django-12741__gx8ARcm",
+                            "sphinx-doc__sphinx-7757__KkVFgbZ",
+                            "pydata__xarray-4356__QbqLwAF",
+                            "django__django-15268__R2JRTCb",
+                            "astropy__astropy-14508__VZ8FLRx",
+                            "django__django-10097__SR353je",
+                            "django__django-16612__dVCRbEc",
+                            "scikit-learn__scikit-learn-14894__BmjFCoK",
+                            "django__django-13551__ad6qrmh",
+                            "django__django-15375__NT7HjXp",
+                            "django__django-16116__wbdBptP",
+                            "django__django-14155__KvrN4qj",
+                            "pydata__xarray-3095__VJTVQda",
+                            "django__django-16527__WxS2oxn",
+                            "django__django-14771__e8QRwRg",
+                            "pydata__xarray-3993__z8HvSnc",
+                            "django__django-14608__84Rhaz7",
+                            "django__django-16493__FUdL8RA",
+                            "psf__requests-2931__vDYwKuk",
+                            "django__django-13809__G5bZ8np",
+                            "django__django-11333__EHHu7FC",
+                            "django__django-15930__z7aNkHv",
+                            "django__django-11239__dAmbfyz",
+                            "django__django-11790__isg53Pa",
+                            "django__django-15916__PkaQkhN",
+                            "django__django-13363__M5L66GK"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "matplotlib__matplotlib-20676__mVZHMWa",
+                        "pytest-dev__pytest-7571__ARsVtjc",
+                        "sympy__sympy-16792__HLnoFYU",
+                        "matplotlib__matplotlib-23412__o4wpK5s",
+                        "sympy__sympy-16886__3rQo5FA",
+                        "sympy__sympy-16766__dZxeu35",
+                        "scikit-learn__scikit-learn-12973__JRez4sB",
+                        "sympy__sympy-18698__WtrXnq8",
+                        "sympy__sympy-17655__VnYwyVM",
+                        "sympy__sympy-23824__pnoZXDR"
+                    ],
+                    "NetworkConnectionError": [
+                        "matplotlib__matplotlib-20488__DXYQjj5",
+                        "scikit-learn__scikit-learn-14087__dNHRoPo",
+                        "sphinx-doc__sphinx-9320__EVjTLy3",
+                        "sphinx-doc__sphinx-8721__PRS8v5W"
+                    ],
+                    "NonZeroAgentExitCodeError": [
+                        "sympy__sympy-15349__tqN2Vzj"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 4682897,
+        "n_cache_tokens": 3705995,
+        "n_output_tokens": 170682,
+        "cost_usd": null
+    }
+}

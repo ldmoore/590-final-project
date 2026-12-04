@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/django__django-16527",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "django__django-16527__4da4gYb",
+    "trials_dir": "jobs/prompt-verification-20261202",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_makenomistakes",
+            "package_path": "/Users/lucasmoore/Coding/agent_evals/jobs/.agent-snapshots/prompt-verification-20261202",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "443837de-f27a-41e8-89b0-4a73c1d51535"
+}

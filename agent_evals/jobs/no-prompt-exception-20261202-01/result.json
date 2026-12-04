@@ -1,0 +1,39 @@
+{
+    "id": "9b501dad-5cef-49a8-b365-e942ae6d7d0a",
+    "started_at": "2026-12-02T18:36:37.550502",
+    "updated_at": "2026-12-02T18:39:53.570064",
+    "finished_at": "2026-12-02T18:39:53.570064",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "local-cli-agent__swebench-verified-100": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "matplotlib__matplotlib-20488__F82BnLE"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 51208,
+        "n_cache_tokens": 41149,
+        "n_output_tokens": 2030,
+        "cost_usd": null
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "datasets/swebench-verified-100/pydata__xarray-6992",
+        "source": "swebench-verified-100"
+    },
+    "trial_name": "pydata__xarray-6992__i66N9vW",
+    "trials_dir": "jobs/2026-11-30__16-26-19",
+    "agent": {
+        "name": "eval_adapters.local:LocalCliAgent",
+        "kwargs": {
+            "agent": "lucasdmo_makenomistakes",
+            "package_path": "/Users/lucasmoore/Coding/590_agents",
+            "env_file": "/Users/lucasmoore/Coding/590_agents/.env"
+        }
+    },
+    "job_id": "22c31ec8-4a00-40c4-bdd5-5ff32ce6dd25"
+}
